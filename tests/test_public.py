@@ -33,13 +33,13 @@ class Task1(unittest.TestCase):
         check(self, '--values -4 -2 -3 --size 2', '-3 -3\n1 2')
 
 
-# class Task2(unittest.TestCase):
+class Task2(unittest.TestCase):
 
-#     def test_case_01(self):
-#         check(self, '--values 2 4 6 8 1 --size 2 --step 1', '3 5 7 4.5\n3 2 4 1')
+    def test_case_01(self):
+        check(self, '--values 2 4 6 8 1 --size 2 --step 1', '3 5 7 4.5\n3 2 4 1')
 
-#     def test_case_02(self):
-#         check(self, '--values 2 4 --size 3 --step 1', 'EMPTY')
+    def test_case_02(self):
+        check(self, '--values 2 4 --size 3 --step 1', 'EMPTY')
 
 
 if __name__ == "__main__":

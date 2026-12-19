@@ -1,62 +1,67 @@
 from cli import build_parser
 import sys
-import arrays, sortinga
+from sorting import selection
 
 def main(argv):
     parser = build_parser()
     args = parser.parse_args(sys.argv[1:])
     if args.command is None:
-        parser.print_help()
-        return 0
-
-    try:
-        if args.command =="sr":
+        try:
             return sr(args)
 
-    except (ValueError) as error:
-        print(f"ОШИБКА: {error}", file=sys.stderr)
-        return 1
-    except (OSError) as error:
-        print(f"ОШИБКА: {error}", file=sys.stderr)
-        return 2
-    except (KeyError) as error:
-        print(f"ОШИБКА: {error}", file=sys.stderr)
-        return 3
+        except (ValueError) as error:
+            print(f"ОШИБКА: {error}", file=sys.stderr)
+            return 1
+        except (OSError) as error:
+            print(f"ОШИБКА: {error}", file=sys.stderr)
+            return 2
+        except (KeyError) as error:
+            print(f"ОШИБКА: {error}", file=sys.stderr)
+            return 3
 
 
 
 
 def sr(args):
-    values = arrays.get_array(args.value)
+    values = args.values
     size = args.size
-
+    step = args.step
     # print_list(values)
-    new = razb_na_otr(values,size)
+    # print(step)
+    new = razb_na_otr(values,size,step)
     new_new = new.copy() 
+    is_int(new)
     print_list(new)  
-    sortinga.selection(new)
-    print_list(q(new,new_new))
+    if new:
+        selection(new)
+        print_list(q(new,new_new))
     return 0
 
 
-def razb_na_otr(values,size):
+def razb_na_otr(values,size,step):
+    if step == None:
+        step = size
     aaa = []
-    q = len(values)%size
-    for j in range(len(values)//size): 
-        new = [] 
-        for i in range(size):
-            new.append(values[i+ j*size])
-        aaa.append(sum(new)/len(new))
-    if q != 0:
-        for j in range(size,0,-1):
-            new = [] 
-            for i in range(j):
-                new.append(values[-i])
+    q = len(values)%step
+    for i in range(0,len(values)//step+step-1,step):
+        new = values[i:i+size]
+        if len(new) == size:
             aaa.append(sum(new)/len(new))
-            break
+    if q != 0:
+        while q != 0:
+            q-=1
+
+        new = [] 
+        for i in range(0,q+1):
+            new.append(values[-i-1])
+        aaa.append(sum(new)/len(new))
 
     return aaa
 
+def is_int(array):
+    for i in range(0,len(array)):
+        if array[i] % 1 == 0:
+            array[i] = int(array[i])
 
 def print_list(values):
     if len(values) == 0:
@@ -70,7 +75,7 @@ def print_list(values):
 
 def q(new,new_new):
     a = []
-    for i in new:
+    for i in new :
         for j in range(len(new_new)):
             if new_new[j] == i:
                 if j+1 in a:

@@ -4,7 +4,7 @@ def poryadok(a,b,desc):
     else: return a > b 
 
 
-def selection(array, desc = False):
+def selection(array, desc = True):
     n = len(array)
     for i in range(0, n - 2 + 1):
         best = i

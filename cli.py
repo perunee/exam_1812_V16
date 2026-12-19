@@ -7,11 +7,9 @@ def build_parser():
         )
     subparsers = parser.add_subparsers(dest="command")
 
-    sr = subparsers.add_parser(
-        "sr"
-    )
-    sr.add_argument("--value")
-    sr.add_argument("--size", type=int)
-    sr.add_argument("--steps")
+
+    parser.add_argument("--values",nargs="+",type=int)
+    parser.add_argument("--size", type=int)
+    parser.add_argument("--step", type=int, required=False)
     
     return parser
